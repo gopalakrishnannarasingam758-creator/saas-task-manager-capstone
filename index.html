@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaaS Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <header class="header">
+    <h1>Task Manager</h1>
+    <button id="logoutBtn" hidden>Logout</button>
+  </header>
+
+  <main class="container">
+
+    <!-- Login Section -->
+    <section id="loginSection" class="login-box">
+      <h2>Welcome Back!</h2>
+      <p>Login to manage your tasks.</p>
+
+      <form id="loginForm">
+        <input
+          type="text"
+          id="username"
+          placeholder="Enter your name"
+          required
+        >
+        <button type="submit">Login</button>
+      </form>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" hidden>
+
+      <h2 id="welcomeMessage">My Dashboard</h2>
+
+      <div class="stats">
+        <div class="stat-card">
+          <h3>Total Tasks</h3>
+          <p id="totalTasks">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Completed</h3>
+          <p id="completedTasks">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Pending</h3>
+          <p id="pendingTasks">0</p>
+        </div>
+      </div>
+
+      <section class="task-section">
+        <h2>Manage Tasks</h2>
+
+        <form id="taskForm">
+          <input
+            type="text"
+            id="taskInput"
+            placeholder="Enter new task"
+            required
+          >
+
+          <select id="priority">
+            <option value="Low">Low Priority</option>
+            <option value="Medium">Medium Priority</option>
+            <option value="High">High Priority</option>
+          </select>
+
+          <button type="submit" id="submitBtn">
+            Add Task
+          </button>
+        </form>
+
+        <div class="filters">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search tasks..."
+          >
+
+          <select id="filterStatus">
+            <option value="All">All Tasks</option>
+            <option value="Pending">Pending</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+
+        <div id="taskList"></div>
+
+        <p id="emptyMessage">No tasks available.</p>
+      </section>
+
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 SaaS Task Manager | Capstone Project</p>
+  </footer>
+
+</body>
+</html>
